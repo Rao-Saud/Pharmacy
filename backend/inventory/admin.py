@@ -24,9 +24,16 @@ class MedicineAdmin(admin.ModelAdmin):
 
 @admin.register(Batch)
 class BatchAdmin(admin.ModelAdmin):
-    list_display = ('medicine', 'expiry_date', 'quantity_remaining')
-    list_filter = ('expiry_date',)
+    list_display = ('medicine', 'expiry_date', 'quantity_remaining', 'medicine_form')
+    list_filter = ('expiry_date', 'medicine__form')
     search_fields = ('batch_number',)
+    list_select_related = ('medicine',)
+    fields = ('batch_number', 'medicine', 'expiry_date', 'quantity_remaining', 'cost_price', 'medicine_form')
+    readonly_fields = ('medicine_form',)
+
+    @admin.display(description='Form', ordering='medicine__form')
+    def medicine_form(self, obj):
+        return obj.medicine.get_form_display() or '-'
 
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):

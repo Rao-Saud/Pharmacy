@@ -1,0 +1,1 @@
+The list serializer’s `item_count` only works if the viewset annotates it. Add `.annotate(item_count=Count("items"))` to the list queryset, otherwise serializing a list raises an error.

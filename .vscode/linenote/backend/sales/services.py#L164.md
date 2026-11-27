@@ -1,0 +1,1 @@
+Runs the input checks: at least one item, positive whole-number quantities, no duplicate medicines, and a valid non-negative discount. It returns the items as `(medicine_id, quantity)` pairs sorted by medicine id, and the discount as a rounded decimal. The discount variable is overwritten with the cleaned value. This happens before any locks are taken, so bad input fails cheaply.

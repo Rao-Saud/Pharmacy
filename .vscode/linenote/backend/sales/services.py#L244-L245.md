@@ -1,0 +1,1 @@
+A safety check. A completed sale should always have allocations. If one has none, voiding would mark it canceled without returning anything, which would hide a data problem. Better to stop and investigate.

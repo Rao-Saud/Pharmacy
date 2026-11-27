@@ -39,7 +39,7 @@ class Medicine(models.Model):
         ]
 
     def __str__(self):
-        return self.name
+        return f'{self.name} ({self.get_form_display()})' if self.form else self.name
 
 class Batch(models.Model):
     medicine = models.ForeignKey(Medicine, on_delete=models.CASCADE, related_name='batches')
@@ -55,6 +55,11 @@ class Batch(models.Model):
                 name='unique_medicine_batch')
         ]
         ordering = ['expiry_date']
+
+    @property
+    def form(self):
+        """Read-only: always mirrors the medicine's form, so it can never drift."""
+        return self.medicine.form if self.medicine else None    
 
     def __str__(self):
         return f"{self.medicine.name} - {self.batch_number}"
@@ -179,7 +184,7 @@ class PurchaseItem(models.Model):
     quantity = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
     line_total = models.DecimalField(max_digits=12, decimal_places=2, editable=False, default=0)
-    batch_number = models.CharField(max_length=50, db_index=True)
+    batch_number = models.CharField(max_length=50)
     expiry_date = models.DateField()
     batch = models.ForeignKey(Batch, on_delete=models.PROTECT, null=True, blank=True, related_name='purchase_items')
 
@@ -198,13 +203,18 @@ class PurchaseItem(models.Model):
                 ),
             models.CheckConstraint(
                 condition=models.Q(quantity__gt=0),
-                name='quantity_positive'
+                name='purchase_item_quantity_positive'
             ),
             models.CheckConstraint(
                 condition=models.Q(unit_price__gte=0),
-                name='unit_price_non_negative'
+                name='purchase_item_unit_price_non_negative'
+            ),
+            models.CheckConstraint(
+                condition=models.Q(line_total=models.F('unit_price') * models.F('quantity')),
+                name='purchase_item_line_total_matches_math'
             ),
         ]
 
     def __str__(self):
-        return f"{self.quantity} x {self.medicine.name} for {self.purchase.supplier.name}"
+        return f"Item #{self.id} ({self.quantity}x Med ID: {self.medicine_id})"
+

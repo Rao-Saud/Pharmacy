@@ -1,0 +1,5 @@
+- `*`, forces every argument to be passed by name, for example `create_sale(cashier=user, items=[...])`. Positional calls are refused. This prevents mix-ups between similar arguments like patient and prescription.
+- `cashier` and `items` have no defaults, so they are required. A sale without a cashier or items makes no sense.
+- `discount=0` means no discount unless given.
+- `payment_method=PaymentMethod.CASH` defaults to cash. 
+- `patient=None` and `prescription=None` make both optional, which supports walk-in customers and non-prescription sales.

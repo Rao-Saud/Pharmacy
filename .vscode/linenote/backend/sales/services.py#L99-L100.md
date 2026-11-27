@@ -1,0 +1,3 @@
+It compares the requested ids against the dictionary. Any id missing (`mid` is short for missing id) means the medicine doesn’t exist, and the function raises a SaleError listing the unknown ids.
+This check comes first, so a typo in an id gives a clear “unknown medicine” message rather than a misleading “insufficient stock” one.
+One thing it does not check: whether a medicine is active or discontinued. If your Medicine model has an active flag, add a check here.

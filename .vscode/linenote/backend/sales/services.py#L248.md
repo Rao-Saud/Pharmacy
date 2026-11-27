@@ -1,0 +1,1 @@
+Locks all the affected batches in id order. Wrapping the queryset in `list(...)` forces it to run immediately, because querysets are lazy and the lock is only taken when the query actually executes. The result is thrown away, since only the locking side effect matters.

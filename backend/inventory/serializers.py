@@ -34,8 +34,8 @@ class BatchSerializer(serializers.ModelSerializer):
     # Include the medicine's form in the batch serializer for reference.
     medicine = serializers.PrimaryKeyRelatedField(queryset=Medicine.objects.all())
 
-    # Include the form field for the batch, which is write-only and optional.
-    form = serializers.ChoiceField(choices=FORM_CHOICES, write_only=True, required=False)
+    # Include the form field for the batch, which is read-only
+    form = serializers.CharField(source='medicine.form', read_only=True)
 
     class Meta:
         model = Batch

@@ -1,0 +1,1 @@
+This is the first write in the function. Every field is set from server-computed values. The cashier comes from the caller (the logged-in user), never from the request body. The invoice number is left empty for now. The row is inserted this late on purpose: everything that could reject the sale has already run, so a rejected sale never inserts a row and never burns an invoice id.

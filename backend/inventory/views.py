@@ -31,16 +31,16 @@ class MedicineViewSet(ModelViewSet):
         return [permission() for permission in permission_classes]
 
 class BatchViewSet(ModelViewSet):
-    queryset = Batch.objects.select_related('medicine__category').all()
+    queryset = Batch.objects.select_related('medicine__category', 'medicine').all()
     serializer_class = BatchSerializer
-    search_fields = ['medicine__name', 'batch_number']
+    search_fields = ['medicine__name', 'batch_number', 'medicine__generic_name']
 
-    # def get_permissions(self):
-    #     if self.action in ['create', 'update', 'partial_update', 'destroy']:
-    #         permission_classes = [IsAdmin | IsPharmacist]
-    #     else:
-    #         permission_classes = [IsAuthenticated]
-    #     return [permission() for permission in permission_classes]
+    def get_permissions(self):
+        if self.action in ['create', 'update', 'partial_update', 'destroy']:
+            permission_classes = [IsAdmin | IsPharmacist]
+        else:
+            permission_classes = [IsAuthenticated]
+        return [permission() for permission in permission_classes]
 
 class CategoryViewSet(ModelViewSet):
     queryset = Category.objects.all()
@@ -76,7 +76,7 @@ class ExpiringSoonView(ReadOnlyModelViewSet):
             days = 30
 
         soon_date = now() + timedelta(days=days)
-        return Batch.objects.select_related('medicine__category').filter(
+        return Batch.objects.select_related('medicine__category', 'medicine').filter(
             expiry_date__lte=soon_date
         )
 

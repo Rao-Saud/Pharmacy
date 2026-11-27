@@ -1,0 +1,1 @@
+Uses the raw foreign key value, which is already in memory, to test whether a prescription is linked, without triggering a query.

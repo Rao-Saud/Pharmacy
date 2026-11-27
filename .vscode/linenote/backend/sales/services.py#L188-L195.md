@@ -1,0 +1,2 @@
+- It builds the item in memory, then saves it explicitly. The unit price is the server-side price captured during planning, so it is frozen onto the line at the moment of sale.
+- The explicit `save()` call matters: your model’s save method computes `line_total` from quantity and price. Using `bulk_create` here would skip that and leave the total empty.
